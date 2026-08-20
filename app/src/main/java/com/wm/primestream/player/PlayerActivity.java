@@ -78,8 +78,14 @@ public class PlayerActivity extends AppCompatActivity implements Player.Listener
      * A stall this short is expected to be absorbed by the live cushion (see
      * AdaptiveEngine#liveTargetOffsetMs) — nothing is shown on screen for it. Only a
      * stall that outlasts this grace window is a real, user-visible problem.
+     *
+     * Widened from 1.5s: these run on Fire TV Stick hardware (weak CPUs, not the
+     * top-tier Fire TV Cube), which sees more brief decode hiccups than a phone or
+     * a fast set-top box. A longer grace window means those short hiccups get
+     * absorbed silently instead of flashing a notice for something that resolves
+     * on its own within a couple seconds.
      */
-    private static final long STALL_GRACE_MS = 1500L;
+    private static final long STALL_GRACE_MS = 3000L;
     private Runnable pendingBufferOverlay;
 
     private final Runnable statsTick = new Runnable() {
