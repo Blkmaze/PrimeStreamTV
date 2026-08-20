@@ -1,23 +1,27 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="bg_deep">#FF060910</color>
-    <color name="bg_panel">#FF0D1220</color>
-    <color name="bg_panel_alt">#FF121A2C</color>
-    <color name="bg_elevated">#FF18223A</color>
+    <!-- Signature palette: "Molten Amber" — near-black base with a
+         crimson-to-amber accent gradient, distinct from the generic
+         navy/purple every template IPTV app reuses. -->
+    <color name="bg_deep">#FF050302</color>
+    <color name="bg_panel">#FF120A06</color>
+    <color name="bg_panel_alt">#FF1A0F08</color>
+    <color name="bg_elevated">#FF241408</color>
     <color name="divider">#22FFFFFF</color>
 
-    <color name="accent">#FFF2A93B</color>
-    <color name="accent_dim">#FFC98A2C</color>
-    <color name="accent_soft">#33F2A93B</color>
+    <color name="accent">#FFFF5A32</color>
+    <color name="accent2">#FFFFB020</color>
+    <color name="accent_dim">#FFCC4322</color>
+    <color name="accent_soft">#33FF5A32</color>
     <color name="good">#FF4ADE80</color>
     <color name="warn">#FFFBBF24</color>
     <color name="bad">#FFF87171</color>
 
-    <color name="text_primary">#FFF2F6FF</color>
-    <color name="text_secondary">#FF9AA8C4</color>
-    <color name="text_dim">#FF67748E</color>
+    <color name="text_primary">#FFFFF7F0</color>
+    <color name="text_secondary">#FFC9A98F</color>
+    <color name="text_dim">#FF8A6C55</color>
 
-    <color name="focus_fill">#FF1E3A64</color>
-    <color name="selected_fill">#FF14283F</color>
+    <color name="focus_fill">#FF3A1E0E</color>
+    <color name="selected_fill">#FF2A160B</color>
     <color name="scrim">#B3000000</color>
 </resources>

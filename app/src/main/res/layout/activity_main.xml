@@ -18,12 +18,12 @@
 
         <TextView
             android:id="@+id/brand"
+            style="@style/BrandTitle"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="@string/app_name"
             android:textColor="@color/text_primary"
-            android:textSize="@dimen/text_title"
-            android:textStyle="bold" />
+            android:textSize="@dimen/text_title" />
 
         <TextView
             android:id="@+id/sectionTitle"
@@ -85,16 +85,16 @@
         android:layout_marginBottom="10dp"
         android:orientation="horizontal"
         android:gravity="center_vertical"
-        android:background="@drawable/bg_card"
+        android:background="@drawable/bg_hero"
         android:padding="14dp">
 
         <TextView
             android:id="@+id/heroLogo"
             android:layout_width="44dp"
             android:layout_height="44dp"
-            android:background="@drawable/bg_column"
+            android:background="@drawable/bg_ribbon"
             android:gravity="center"
-            android:textColor="@color/accent"
+            android:textColor="@color/bg_deep"
             android:textSize="15sp"
             android:textStyle="bold"
             android:text="•" />
@@ -108,11 +108,11 @@
 
             <TextView
                 android:id="@+id/heroTitle"
+                style="@style/HeroTitle"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:textColor="@color/text_primary"
                 android:textSize="19sp"
-                android:textStyle="bold"
                 android:singleLine="true"
                 android:ellipsize="end"
                 android:text="@string/hero_default_title" />
@@ -154,17 +154,27 @@
         android:paddingEnd="20dp"
         android:paddingBottom="8dp">
 
-        <!-- Nav rail -->
-        <LinearLayout
-            android:id="@+id/navRail"
+        <!-- Nav rail: wrapped in a ScrollView so every item (down through
+             Settings) is reachable even on TVs/boxes with less vertical
+             room — previously this was a plain LinearLayout with no way
+             to scroll, so the bottom items could get clipped off-screen. -->
+        <ScrollView
             android:layout_width="196dp"
             android:layout_height="match_parent"
-            android:orientation="vertical"
             android:background="@drawable/bg_column"
-            android:paddingStart="6dp"
-            android:paddingEnd="6dp"
-            android:paddingTop="6dp"
-            android:paddingBottom="6dp" />
+            android:scrollbars="none"
+            android:fillViewport="true">
+
+            <LinearLayout
+                android:id="@+id/navRail"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:paddingStart="6dp"
+                android:paddingEnd="6dp"
+                android:paddingTop="6dp"
+                android:paddingBottom="6dp" />
+        </ScrollView>
 
         <View
             android:layout_width="@dimen/col_gap"

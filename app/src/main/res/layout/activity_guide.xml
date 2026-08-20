@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical"
@@ -145,6 +146,18 @@
                 android:layout_width="match_parent"
                 android:layout_height="140dp"
                 android:background="@drawable/bg_column">
+
+                <!-- Real muted live preview of the highlighted channel (a short
+                     dwell delay in code avoids opening a stream per channel while
+                     the user is still arrowing down the list). Falls back to the
+                     ▶ glyph below if the stream can't start (e.g. no free
+                     connection slot on the panel). -->
+                <androidx.media3.ui.PlayerView
+                    android:id="@+id/pvPlayer"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    app:use_controller="false"
+                    app:resize_mode="zoom" />
 
                 <TextView
                     android:id="@+id/pvLogo"

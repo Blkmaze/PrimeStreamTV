@@ -278,6 +278,12 @@ public class MainActivity extends AppCompatActivity {
         adServers.setOnClick(new RowAdapter.OnClick() {
             @Override
             public void onClick(int position, RowAdapter.Row row) {
+                if ("autodetect".equals(row.tag)) {
+                    Intent i = new Intent(MainActivity.this, AddServerActivity.class);
+                    i.putExtra(AddServerActivity.EXTRA_AUTODETECT, true);
+                    startActivity(i);
+                    return;
+                }
                 if (row.tag instanceof ServerProfile) {
                     adServers.setActivated(position);
                     ServerProfile picked = (ServerProfile) row.tag;
@@ -357,7 +363,23 @@ public class MainActivity extends AppCompatActivity {
         servers.clear();
         servers.addAll(prefs.getServers());
 
+        String activeId = prefs.getActiveServerId();
+        boolean hasActive = false;
+        for (ServerProfile s : servers) {
+            if (s.id.equals(activeId)) { hasActive = true; break; }
+        }
+        // Nothing chosen yet and there's a real choice to make: lead with an
+        // auto sign-in option (tries the customer's username/password against
+        // every preloaded provider) instead of making them guess which of the
+        // 8 baked-in DNS entries is theirs. The individual provider rows stay
+        // right below it as a manual fallback if auto sign-in can't find a match.
+        boolean offerAutoDetect = !hasActive && servers.size() > 1;
+
         List<RowAdapter.Row> rows = new ArrayList<>();
+        if (offerAutoDetect) {
+            rows.add(new RowAdapter.Row("⚡  " + getString(R.string.auto_signin),
+                    getString(R.string.auto_signin_sub)).tag("autodetect"));
+        }
         for (ServerProfile s : servers) {
             RowAdapter.Row r = new RowAdapter.Row(s.label(), s.subtitle()).tag(s);
             if (!s.enabled) r.badge("off");
@@ -376,16 +398,32 @@ public class MainActivity extends AppCompatActivity {
         }
 
         ServerProfile chosen = null;
-        String activeId = prefs.getActiveServerId();
         for (int i = 0; i < servers.size(); i++) {
             if (servers.get(i).id.equals(activeId)) {
                 chosen = servers.get(i);
-                adServers.setActivated(i);
+                adServers.setActivated(i + (offerAutoDetect ? 1 : 0));
             }
         }
         if (chosen == null) {
-            chosen = servers.get(0);
-            adServers.setActivated(0);
+            if (servers.size() == 1) {
+                // Only one provider baked in (legacy single-DNS build) —
+                // nothing to actually choose, so just go straight to it.
+                chosen = servers.get(0);
+                adServers.setActivated(0);
+            } else {
+                // Multiple providers preloaded and the customer hasn't picked
+                // one yet: show the Servers column (auto sign-in row on top,
+                // each provider tappable manually below it) and let them act
+                // instead of guessing (previously this silently jumped into
+                // servers.get(0) — always "Prada" — before the customer ever
+                // saw the list).
+                adCategories.submit(new ArrayList<RowAdapter.Row>());
+                adChannels.submit(new ArrayList<RowAdapter.Row>());
+                showEmpty(getString(R.string.pick_provider));
+                RowAdapter.focusPosition(rvServers, 0);
+                markNav();
+                return;
+            }
         }
         markNav();
 

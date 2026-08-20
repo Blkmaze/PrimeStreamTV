@@ -2,7 +2,7 @@
 <selector xmlns:android="http://schemas.android.com/apk/res/android">
     <item android:state_activated="true">
         <shape android:shape="rectangle">
-            <solid android:color="@color/accent" />
+            <gradient android:angle="0" android:startColor="@color/accent" android:endColor="@color/accent2" />
             <corners android:radius="20dp" />
         </shape>
     </item>
